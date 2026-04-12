@@ -74,12 +74,48 @@
 
 ## Référentiel technique (état actuel)
 
+## Build et test
+
+```bash
+# Stack complète (recommandé)
+docker compose up --build
+
+# Backend seul
+cd backend/age_online_api
+mix deps.get && mix ecto.create && mix ecto.migrate
+mix run priv/repo/seeds.exs   # initialise la carte 100×100
+mix run --no-halt              # démarre l'API sur :4000
+mix test                       # tests (HTTP/Oban/scheduler désactivés)
+
+# Frontend joueur
+cd frontend-player && npm install && npm run dev   # :5173
+npm run build                                      # validation build
+
+# Frontend admin
+cd frontend-admin && npm install && npm run dev    # :5174
+npm run build
+```
+
 ## Architecture du monorepo
-- Le dépôt est organisé en deux applications principales:
+- Trois applications:
   - `backend/age_online_api`: API Elixir (Plug + Ecto + Oban) sur Postgres.
-  - `frontend`: application React + Vite + TypeScript avec rendu cartographique PixiJS.
-- L'orchestration de développement est fournie par `docker-compose.yml` avec 4 services: `db` (Postgres 15), `redis` (Redis 7), `backend` (port 4000), `frontend` (port 5173).
+  - `frontend-player`: application React + Vite + TypeScript (joueur, port 5173) avec rendu PixiJS.
+  - `frontend-admin`: application React + Vite + TypeScript (admin, port 5174) avec Mantine v7.
+- Orchestration: `docker-compose.yml` avec 5 services: `db` (Postgres 15, :5432), `redis` (Redis 7, :6379), `backend` (:4000), `frontend-player` (:5173), `frontend-admin` (:5174).
 - Le backend est volontairement un socle API minimal Plug (sans Phoenix controllers/templates) pour accélérer le PoC.
+
+## Architecture cible : scalabilité et déploiement
+- Le backend est **obligatoirement stateless**: aucun état en mémoire locale entre deux requêtes. Toute donnée partagée (session, rate-limit, pub/sub) passe par Redis ou Postgres.
+- En production, un **load balancer** se placera devant N instances backend. Une instance ne doit jamais supposer qu'elle traitera la prochaine requête du même client.
+- Les instances backend peuvent être dédiées par rôle via la config Oban:
+  - **API-only**: `start_oban: false`, `start_scheduler: false` — répond aux requêtes HTTP uniquement.
+  - **Worker-only**: `start_http_server: false` — exécute les jobs Oban sans exposer de port HTTP.
+- Ne jamais stocker de contexte utilisateur dans un `:ets` local ou un `GenServer` non distribué.
+
+## Rôle de Redis
+- **Rate-limiting anti-flood**: le rafraîchissement automatique côté client s'effectue toutes les 30 secondes. La règle par défaut est de **3 appels maximum par fenêtre de 30 secondes** par utilisateur. Ce quota est vérifié et compté dans Redis (clé TTL 30 s) pour fonctionner quelle que soit l'instance qui reçoit la requête.
+- **WebSockets / notifications temps-réel (cible)**: Redis Pub/Sub sera le canal de diffusion inter-instances pour les événements push (ex: `attaque_imminente`, `siège_démarré`). Une instance reçoit l'événement Oban, publie sur Redis, toutes les instances abonnées propagent la notification au client WebSocket concerné.
+- Toute utilisation de Redis doit rester optionnelle en test (le client Redis peut être mocké ou désactivé via config).
 
 ## Backend (Elixir) - composants en place
 - Version Elixir cible: `~> 1.14`.
@@ -97,51 +133,49 @@
   - démarre `AgeOnlineApi.Scheduler` si `:start_scheduler` est activé.
 
 ## Backend - modules métier clés
-- `AgeOnlineApi.Auth`:
-  - inscription utilisateur + hash PBKDF2.
-  - connexion et émission de token JWT (claim `sub`).
-  - vérification des tokens.
-- `AgeOnlineApi.VillageService`:
-  - création d'un village initial à l'inscription.
-  - promotion village -> château (seuil population >= 500).
-  - capture d'une tuile adjacente selon le niveau joueur.
-- `AgeOnlineApi.CastleStore`:
-  - création/listing des domaines.
-  - recrutement différé avec débit de ressources et job Oban planifié.
-- `AgeOnlineApi.MapSeeder`:
-  - génération d'une carte 100x100 (archipel), avec type de terrain, altitude, rivière et métadonnées.
-- Workers Oban:
-  - `Workers.ProduceResources`: tick de production périodique des ressources.
-  - `Workers.FinishRecruit`: finalisation asynchrone des unités recrutées.
+- `AgeOnlineApi.Auth`: inscription (PBKDF2) + login JWT (claim `sub`) + vérification.
+- `AgeOnlineApi.VillageService`: création village initial, promotion → château (pop ≥ 500), capture tuile adjacente, `update_buildings/3`, `process_progress` via `LevelService`.
+- `AgeOnlineApi.CastleStore`: création/listing domaines, recrutement différé (Oban).
+- `AgeOnlineApi.LevelService`: XP, niveaux, jalons. Point d'entrée: `process_progress(user_id, source_atom)`. Sources: `building_constructed`, `village_promoted`, `territory_captured`, `battle_won`, `battle_defended`, `village_liberated`, `event_completed`, `population_healed`.
+- `AgeOnlineApi.ResearchService`: arbre de recherche, déverrouillage de nœuds, débit de `research_points`.
+- `AgeOnlineApi.MapSeeder`: génération carte 100×100 (archipel), terrain, altitude, rivière, métadonnées.
+- Workers Oban (queues: `default:10`, `resource_prod:5`, `recruit:5`, `building_construction:10`):
+  - `Workers.ProduceResources`: tick de production périodique.
+  - `Workers.FinishRecruit`: finalisation asynchrone des unités.
+  - `Workers.FinishBuilding`: finalisation asynchrone des constructions.
 
 ## Données et persistance (Postgres)
-- Tables principales:
-  - `users`: compte, hash mot de passe, progression (`level`, `influence`, `faith`).
-  - `castles`: domaine joueur (village/château), ressources, bâtiments, position carte (`tile_x`, `tile_y`), population.
+- Tables principales (12 migrations):
+  - `users`: `username` (unique), `password_hash`, `level`, `influence`, `faith`, `gold`, `research_points`, `role` (`player`/`admin`), `xp`, `objectives_completed`, `battles_won`, `battles_defended`, `liberations_done`.
+  - `castles`: domaine joueur (`is_castle` flag), ressources, `buildings` (JSONB), `tile_x/tile_y`, `population`.
   - `units`: unités rattachées à un domaine.
-  - `map_tiles`: tuiles de carte (x/y uniques, ownership, terrain, altitude, rivière, couleur, metadata).
-  - tables Oban via migration dédiée.
-- Invariants importants:
-  - unicité `users.username`.
-  - unicité `map_tiles.(x, y)`.
-  - un domaine ne peut être promu en château que si la population minimale est atteinte.
+  - `map_tiles`: x/y (unique), `terrain_type`, `elevation`, `has_river`, `owner_id`, `color`, `metadata`.
+  - tables Oban via migration dédiée (0005).
+- Invariants:
+  - unicité `users.username`; unicité `map_tiles.(x, y)`.
+  - promotion en château: `population >= 500`.
+  - format buildings JSONB: `{ "townhall_0": { "key": "townhall", "x": 7, "y": 5, "level": 1 } }`.
 
 ## API HTTP actuellement exposée
-- Authentification:
-  - `POST /auth/register`
-  - `POST /auth/login`
-- Domaine et progression:
-  - `GET /player/me`
-  - `POST /castles`
-  - `GET /castles`
-  - `PUT /villages/:id/promote`
-  - `POST /villages/:id/capture`
-- Militaire:
-  - `POST /castles/:id/recruit`
-- Carte:
-  - `GET /map/tiles`
-  - `GET /map/points`
-- Les routes sécurisées utilisent le header `Authorization: Bearer <token>`.
+Routes sécurisées: header `Authorization: Bearer <token>`.
+
+**Publiques**
+- `POST /auth/register` | `POST /auth/login`
+- `GET /map/tiles?x_min&x_max&y_min&y_max` | `GET /map/points?limit=3000`
+
+**Joueur** (`/api/player/*` ou raccourcis legacy)
+- `GET /me` — profil + progression
+- `GET /castles` | `POST /castles` | `POST /castles/:id/recruit`
+- `PUT /villages/:id/promote` | `POST /villages/:id/capture`
+- `POST /villages/:id/buildings` `{key, x, y}` | `DELETE /villages/:id/buildings/:building_id`
+- `GET /research` | `POST /research/:node_id`
+- `GET /progression` | `POST /progression/battle/won` | `/battle/defended` | `/liberation`
+
+**Admin** (`/api/admin/*`, rôle `admin` requis)
+- `GET /stats`
+- `GET /users?page&per_page` | `PUT /users/:id`
+- `GET /map/tiles` | `PUT /map/tiles/:id` | `GET /map/points` | `POST /map/tiles/transition`
+- `GET /castles` | `POST /castles` | `PUT /castles/:id` | `DELETE /castles/:id`
 
 ## Exécution, configuration et environnements
 - Configuration centralisée dans `config/config.exs` + surcharges `dev.exs`, `test.exs`, `prod.exs`.
@@ -155,18 +189,32 @@
 - Seed:
   - `mix run priv/repo/seeds.exs` initialise la carte via `MapSeeder`.
 
-## Frontend (React/Vite/Pixi) - état actuel
-- Stack frontend:
-  - React 18 + TypeScript.
-  - Vite 5 (chunking manuel: react/pixi/i18n vendors).
-  - PixiJS 7 pour la carte et les overlays.
-  - `i18next` + `react-i18next` déjà installés.
-- API client:
-  - centralisée dans `src/api.ts` (base URL `VITE_API_URL` ou `http://localhost:4000`).
-  - convention de retour `{ status, body }`.
-- UI:
-  - `App.tsx` gère auth + dashboard + vues carte/villages/châteaux.
-  - `MapViewer.tsx` gère le rendu tactique, zoom, couches et sélection de zones.
+## Frontend joueur (`frontend-player/`) - état actuel
+- Stack: React 18, TypeScript, Vite 5, PixiJS 7, i18next + react-i18next, **Mantine v7**.
+- Vite chunks: `pixi`, `react-vendor`, `i18n-vendor`.
+- `src/api.ts`: client API centralisé (`VITE_API_URL` ou `http://localhost:4000`), retour `{ status, body }`.
+- `MapViewer.tsx`: rendu PixiJS tactique (carte 100×100). **Ne pas migrer vers Mantine** — conserver les classes CSS custom. Cycle de vie Pixi: une seule `Application`, ne pas recréer à chaque rendu.
+- `VillageViewer.tsx`: grille PixiJS 16×12 colonnes pour la gestion du village. Hôtel de ville fixe en (7,5).
+- Vues: `MapView`, `VillageView`, `CastleView`, `ResearchView`, `ProgressionView`, `DiplomacyView`, `MessagingView`.
+- Traductions: `src/locales/fr.json` + `en.json`.
+
+## Frontend admin (`frontend-admin/`) - état actuel
+- Stack: React 18, TypeScript, Vite 5, **Mantine v7** (pas de Pixi), i18next.
+- Theme Mantine: `src/theme.ts` (dark, couleurs `adminBlue` + `accent`).
+- Layout: `AppShell` (navbar 220px) dans `AdminLayout.tsx`.
+- Vues: `DashboardView`, `UsersView`, `CastlesAdminView`, `MapEditorView`, `GameConfigView`, `WorkersView`.
+- Traductions: `src/locales/fr.json` + `en.json`.
+
+## Composants Mantine v7 fréquents
+- Layout: `AppShell`, `Grid`, `SimpleGrid`, `Stack`, `Group`, `Center`, `Box`
+- Data: `Table` (compound: `Table.Thead/Tbody/Tr/Td/Th`), `Badge`, `Code`
+- Inputs: `TextInput`, `PasswordInput`, `NumberInput`, `Select`, `Checkbox`
+- Navigation: `NavLink`, `SegmentedControl`, `Tabs`
+- Feedback: `Loader`, `Alert`, `Notifications`, `Collapse`
+- Surfaces: `Paper`, `Card`, `Divider`, `Title`, `Text`
+- Actions: `Button`, `ActionIcon`
+
+> Attention: Mantine v7 (pas v9 — v9 requiert React 19, projet sur React 18).
 
 ## Exigences techniques d'évolution
 - Toute évolution backend doit préserver la séparation:
