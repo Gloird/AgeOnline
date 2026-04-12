@@ -1,0 +1,9 @@
+﻿/* ============================================================
+   Age Online - Admin - Styles complementaires a Mantine
+   ============================================================ */
+
+/* Garantir que le body occupe tout l'ecran */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}

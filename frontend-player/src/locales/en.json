@@ -1,0 +1,335 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "Back",
+    "yes": "Yes",
+    "no": "No",
+    "search": "Search",
+    "no_data": "No data available"
+  },
+  "auth": {
+    "login": {
+      "title": "Strategic Login",
+      "subtitle": "Take control of a medieval empire in real time.",
+      "username": "Lord's name",
+      "password": "Password",
+      "submit": "Enter the game",
+      "switch_register": "Switch to registration",
+      "error": "Login failed"
+    },
+    "register": {
+      "title": "Kingdom Creation",
+      "submit": "Found my dynasty",
+      "switch_login": "Switch to login"
+    },
+    "lore": {
+      "title": "High Command",
+      "features": [
+        "Continuous global resource bar",
+        "Central map with tactical layers",
+        "Contextual inspector on selection",
+        "Event log and alerts"
+      ]
+    }
+  },
+  "header": {
+    "game_title": "AgeOnline",
+    "nav": {
+      "map": "Map",
+      "villages": "Villages",
+      "castles": "Castles",
+      "diplomacy": "Diplomacy",
+      "research": "Research",
+      "messaging": "Messages",
+      "progression": "Progression"
+    },
+    "village_selector": "Select a village",
+    "profile": {
+      "title": "Profile",
+      "settings": "Settings",
+      "logout": "Logout"
+    },
+    "resources": {
+      "gold": "Gold",
+      "faith": "Faith",
+      "influence": "Influence",
+      "research_points": "Research points"
+    },
+    "player": {
+      "level": "Level"
+    },
+    "refresh": {
+      "tooltip": "Next refresh in {{seconds}}s — Click to refresh now",
+      "aria": "Next refresh in {{seconds}} seconds",
+      "refreshing": "Refreshing..."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Interface language"
+  },
+  "map": {
+    "title": "Map View",
+    "layers": {
+      "political": "Political",
+      "economic": "Economic",
+      "military": "Military"
+    },
+    "selected_zone": "Selected zone",
+    "no_selection": "No zone selected",
+    "loading": "Loading strategic map..."
+  },
+  "village": {
+    "title": "Village View",
+    "buildings_panel": "Available Buildings",
+    "no_village": "No village selected",
+    "promote": "Promote to Castle",
+    "promote_requirement": "Required population: 500",
+    "stats": {
+      "population": "Population",
+      "coordinates": "Coordinates",
+      "influence": "Influence",
+      "faith": "Faith"
+    },
+    "buildings": {
+      "townhall": "Town Hall",
+      "farm": "Farm",
+      "lumbermill": "Lumber Mill",
+      "quarry": "Quarry",
+      "church": "Church",
+      "market": "Market",
+      "barracks": "Barracks",
+      "blacksmith": "Blacksmith",
+      "granary": "Granary",
+      "house": "House",
+      "fishing_hut": "Fishing Hut",
+      "hunter_lodge": "Hunter's Lodge",
+      "woodcutter": "Woodcutter"
+    },
+    "drag_hint": "Drag a building to the construction area",
+    "select_hint": "Select a building then click on the grid",
+    "production": "Production",
+    "demolish": "Demolish",
+    "under_construction": "Under construction",
+    "build_time": "Build time",
+    "constraint_water": "Near water",
+    "constraint_forest": "Near forest",
+    "capacity_label": "Storage capacity"
+  },
+  "castle": {
+    "title": "Castle View",
+    "build_panel": "Fortifications",
+    "no_castle": "No castle selected",
+    "recruit": "Recruit units",
+    "structures": {
+      "wall": "Wall",
+      "tower": "Tower",
+      "gatehouse": "Gatehouse",
+      "moat": "Moat",
+      "wolf_pit": "Wolf Pit",
+      "oil_pot": "Oil Pot",
+      "keep": "Keep",
+      "chapel": "Chapel"
+    },
+    "drag_hint": "Drag a fortification onto the castle plan"
+  },
+  "diplomacy": {
+    "title": "Diplomacy",
+    "houses": "Noble Houses",
+    "alliances": "Alliances",
+    "wars": "Ongoing Wars",
+    "honor": "Honor",
+    "rank": "Rank",
+    "ranks": {
+      "villager": "Villager",
+      "lord": "Lord",
+      "baron": "Baron",
+      "count": "Count",
+      "duke": "Duke",
+      "prince": "Prince"
+    },
+    "no_house": "You do not belong to any noble house"
+  },
+  "messaging": {
+    "title": "Messaging",
+    "inbox": "Inbox",
+    "sent": "Sent messages",
+    "compose": "New message",
+    "to": "Recipient",
+    "subject": "Subject",
+    "body": "Message",
+    "send": "Send",
+    "no_messages": "No messages"
+  },
+  "inspector": {
+    "title": "Contextual Inspector",
+    "selected_zone": "Selected zone",
+    "active_view": "Active view",
+    "layer": "Layer",
+    "target": "Target Province / Unit",
+    "type": "Type",
+    "none": "None"
+  },
+  "events": {
+    "title": "Event Log",
+    "clear": "Clear",
+    "no_events": "No events yet",
+    "session_started": "Command session initialized"
+  },
+  "research": {
+    "title": "Research",
+    "points": "Research Points",
+    "cost": "Cost",
+    "prerequisites": "Prerequisites",
+    "research_btn": "Research",
+    "not_enough_points": "Not enough points",
+    "trees": {
+      "military": "Military",
+      "resources": "Resources",
+      "diplomacy": "Diplomacy",
+      "science": "Sciences"
+    },
+    "states": {
+      "researched": "Mastered",
+      "available": "Available",
+      "locked": "Locked"
+    },
+    "nodes": {
+      "basic_training": "Basic Training",
+      "archery": "Archery",
+      "iron_weapons": "Iron Weapons",
+      "siege_workshop": "Siege Workshop",
+      "longbow": "Longbow",
+      "crossbow": "Crossbow",
+      "cavalry": "Cavalry",
+      "heavy_armor": "Heavy Armor",
+      "catapults": "Catapults",
+      "knights": "Knights",
+      "trebuchets": "Trebuchets",
+      "agriculture": "Agriculture",
+      "woodworking": "Woodworking",
+      "stone_masonry": "Stone Masonry",
+      "irrigation": "Irrigation",
+      "granary_upgrade": "Granary Upgrade",
+      "advanced_sawmill": "Advanced Sawmill",
+      "charcoal": "Charcoal Production",
+      "advanced_quarry": "Advanced Quarry",
+      "storage_expansion": "Storage Expansion",
+      "advanced_farming": "Advanced Farming",
+      "commerce": "Commerce",
+      "market_network": "Market Network",
+      "honor_system": "Honor System",
+      "noble_house": "Noble House",
+      "rank_advancement": "Rank Advancement",
+      "alliance": "Alliance",
+      "declare_war": "Declare War",
+      "honor_guard": "Honor Guard",
+      "embassy": "Embassy",
+      "mercenaries": "Mercenaries",
+      "suzerainty": "Suzerainty",
+      "cartography": "Cartography",
+      "engineering": "Engineering",
+      "medicine": "Medicine",
+      "navigation": "Navigation",
+      "castle_design": "Castle Design",
+      "alchemy": "Alchemy",
+      "exploration": "Exploration",
+      "siege_defense": "Siege Defense",
+      "plague_resistance": "Plague Resistance"
+    },
+    "desc": {
+      "basic_training": "Trains soldiers in basic melee combat",
+      "archery": "Unlocks archer units for ranged defense",
+      "iron_weapons": "Improves attack equipment for all units",
+      "siege_workshop": "Enables crafting of basic siege weapons",
+      "longbow": "Unlocks fearsome long-range longbowmen",
+      "crossbow": "Crossbow units with increased firepower",
+      "cavalry": "Unlocks light cavalry for fast raids",
+      "heavy_armor": "Improves resistance of infantry units",
+      "catapults": "Siege engines capable of demolishing enemy walls",
+      "knights": "Elite heavy cavalry, the most powerful unit",
+      "trebuchets": "Devastating long-range siege engines",
+      "agriculture": "Increases farms' base yield",
+      "woodworking": "Improves wood production at lumber mills",
+      "stone_masonry": "Increases stone extraction at quarries",
+      "irrigation": "Irrigation network that doubles crop production",
+      "granary_upgrade": "Increases food storage capacity",
+      "advanced_sawmill": "Doubles wood production at lumber mills",
+      "charcoal": "Converts wood into charcoal for the forge",
+      "advanced_quarry": "Deep stone extraction, yield x1.5",
+      "storage_expansion": "Extends storage capacity for all resources",
+      "advanced_farming": "Advanced farming techniques, production x2",
+      "commerce": "Opens trade between villages",
+      "market_network": "Market network generating passive gold income",
+      "honor_system": "Establishes a code of honor, base of social progression",
+      "noble_house": "Allows founding or joining a Noble House",
+      "rank_advancement": "Accelerates rank progression in the feudal hierarchy",
+      "alliance": "Allows sealing alliances with other Houses",
+      "declare_war": "Grants the right to formally declare war",
+      "honor_guard": "Elite unit protecting the lord and vassals",
+      "embassy": "Embassy enabling advanced diplomatic negotiations",
+      "mercenaries": "Recruits allegiance-free mercenaries for war",
+      "suzerainty": "Establishes suzerainty over vassal fiefs",
+      "cartography": "Improves map vision and reconnaissance",
+      "engineering": "Foundation for advanced construction and machinery",
+      "medicine": "Reduces losses from disease and wounds",
+      "navigation": "Enables maritime and river exploration",
+      "castle_design": "Advanced blueprints for stronger castles",
+      "alchemy": "Produces potions and substances for military use",
+      "exploration": "Reveals unknown territories and hidden resources",
+      "siege_defense": "Strengthens defenses against enemy sieges",
+      "plague_resistance": "Immunizes the population against epidemics"
+    }
+  },
+  "progression": {
+    "title": "Progression",
+    "nav": "Progression",
+    "level": "Level",
+    "level_badge": "Level {{level}}",
+    "max_level": "Maximum level reached",
+    "xp": "XP",
+    "xp_progress": "{{current}} / {{needed}} XP",
+    "xp_to_next": "{{xp}} XP until level {{next}}",
+    "research_reward": "+{{rp}} research points at next level",
+    "stats": {
+      "battles_won": "Battles won",
+      "battles_defended": "Defenses held",
+      "liberations": "Liberations"
+    },
+    "objectives": {
+      "title": "Objectives",
+      "milestone_label": "Required for level {{level}}",
+      "progress_label": "Reward: {{xp}} XP",
+      "completed": "Completed",
+      "in_progress": "In progress",
+      "locked": "Locked",
+      "first_building": "Construct your first building",
+      "pop_500": "Reach 500 inhabitants in a village",
+      "expand_territory": "Capture an adjacent territory",
+      "win_first_battle": "Win your first battle",
+      "first_defense": "Repel your first attack",
+      "first_liberation": "Liberate a village (disease, curse or wolves)",
+      "pop_1000": "Reach 1,000 inhabitants in a village",
+      "play_7_days": "Play for 7 consecutive days",
+      "first_castle": "Promote a village to a castle",
+      "win_5_battles": "Win 5 battles",
+      "liberate_5_villages": "Liberate 5 villages",
+      "control_5_villages": "Control 5 territories simultaneously"
+    },
+    "progress_units": {
+      "days": "{{current}}/{{required}} days",
+      "population": "{{current}}/{{required}} inhabitants",
+      "territories": "{{current}}/{{required}} territories",
+      "battles": "{{current}}/{{required}} battles",
+      "liberations": "{{current}}/{{required}} liberations",
+      "buildings": "{{current}}/{{required}} buildings",
+      "castles": "{{current}}/{{required}} castles"
+    }
+  }
+}

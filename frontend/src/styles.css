@@ -1,0 +1,134 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+/* ============================================================
+   Age Online - Player - Styles complementaires a Mantine
+   ============================================================ */
+
+/* Fond de jeu immersif (gradient radial) */
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(223, 179, 111, 0.12), transparent 35%),
+    radial-gradient(circle at 14% 85%, rgba(83, 200, 186, 0.14), transparent 38%),
+    linear-gradient(140deg, #080c11, #101a26, #1a2a3d);
+  min-height: 100vh;
+}
+
+/* ====== MapViewer (PixiJS) - styles conserves ====== */
+
+.map-shell {
+  display: grid;
+  gap: 10px;
+}
+
+.map-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  border: 1px solid rgba(157, 185, 215, 0.26);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #98aabc;
+  font-size: 0.82rem;
+}
+
+.map-toolbar span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(157, 185, 215, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.map-season-switcher {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.chip-btn {
+  border: 1px solid rgba(157, 185, 215, 0.26);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  color: #98aabc;
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.chip-btn.active {
+  color: #141920;
+  border-color: rgba(223, 179, 111, 0.8);
+  background: linear-gradient(180deg, #f0c683, #dfb36f);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  border: 1px solid rgba(157, 185, 215, 0.26);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.18);
+  color: #98aabc;
+  font-size: 0.86rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.swatch-castle  { background: #f1be6f; }
+.swatch-village { background: #5bc98a; }
+.swatch-forest  { background: #2f644c; }
+.swatch-relief  { background: #756452; }
+.swatch-river   { background: #4b93d1; }
+.swatch-plain   { background: #24384b; }
+.swatch-sea     { background: #1e466d; }
+
+.map-viewport {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(157, 185, 215, 0.26);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(223, 179, 111, 0.08), transparent 28%),
+    radial-gradient(circle at 84% 76%, rgba(83, 200, 186, 0.08), transparent 24%),
+    linear-gradient(180deg, #0a1218, #10202d 46%, #0d1821);
+  min-height: 640px;
+}
+
+.tile-info {
+  border: 1px solid rgba(157, 185, 215, 0.26);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 10px;
+}
+
+.tile-info p { margin: 4px 0; }
+
+/* ====== Animations ====== */
+
+@keyframes sweep {
+  0%   { background-position: 0 0; }
+  100% { background-position: 180% 0; }
+}
+
+@keyframes floatUp {
+  0%   { opacity: 0; transform: translateY(6px); }
+  25%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-20px); }
+}

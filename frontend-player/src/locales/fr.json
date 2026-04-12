@@ -1,0 +1,335 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "close": "Fermer",
+    "back": "Retour",
+    "yes": "Oui",
+    "no": "Non",
+    "search": "Rechercher",
+    "no_data": "Aucune donnée disponible"
+  },
+  "auth": {
+    "login": {
+      "title": "Connexion Stratégique",
+      "subtitle": "Prenez le contrôle d'un empire médiéval en temps réel.",
+      "username": "Nom du seigneur",
+      "password": "Mot de passe",
+      "submit": "Entrer en jeu",
+      "switch_register": "Passer en inscription",
+      "error": "Échec de connexion"
+    },
+    "register": {
+      "title": "Création de Royaume",
+      "submit": "Fonder ma dynastie",
+      "switch_login": "Passer en connexion"
+    },
+    "lore": {
+      "title": "Commandement de Haut Niveau",
+      "features": [
+        "Barre de ressources globale en continu",
+        "Carte centrale avec couches tactiques",
+        "Inspecteur contextuel sur sélection",
+        "Journal des événements et alertes"
+      ]
+    }
+  },
+  "header": {
+    "game_title": "AgeOnline",
+    "nav": {
+      "map": "Carte",
+      "villages": "Villages",
+      "castles": "Châteaux",
+      "diplomacy": "Diplomatie",
+      "research": "Recherche",
+      "messaging": "Messagerie",
+      "progression": "Progression"
+    },
+    "village_selector": "Sélectionner un village",
+    "profile": {
+      "title": "Profil",
+      "settings": "Paramètres",
+      "logout": "Déconnexion"
+    },
+    "resources": {
+      "gold": "Or",
+      "faith": "Foi",
+      "influence": "Influence",
+      "research_points": "Points de recherche"
+    },
+    "player": {
+      "level": "Niveau"
+    },
+    "refresh": {
+      "tooltip": "Prochain chargement dans {{seconds}}s — Cliquer pour actualiser",
+      "aria": "Actualisation dans {{seconds}} secondes",
+      "refreshing": "Actualisation en cours..."
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "language": "Langue de l'interface"
+  },
+  "map": {
+    "title": "Vue Cartographique",
+    "layers": {
+      "political": "Politique",
+      "economic": "Économique",
+      "military": "Militaire"
+    },
+    "selected_zone": "Zone sélectionnée",
+    "no_selection": "Aucune zone sélectionnée",
+    "loading": "Chargement de la carte stratégique..."
+  },
+  "village": {
+    "title": "Vue du Village",
+    "buildings_panel": "Bâtiments disponibles",
+    "no_village": "Aucun village sélectionné",
+    "promote": "Promouvoir en Château",
+    "promote_requirement": "Population requise : 500",
+    "stats": {
+      "population": "Population",
+      "coordinates": "Coordonnées",
+      "influence": "Influence",
+      "faith": "Foi"
+    },
+    "buildings": {
+      "townhall": "Hôtel de Ville",
+      "farm": "Ferme",
+      "lumbermill": "Scierie",
+      "quarry": "Carrière",
+      "church": "Église",
+      "market": "Marché",
+      "barracks": "Caserne",
+      "blacksmith": "Forge",
+      "granary": "Grenier",
+      "house": "Maison",
+      "fishing_hut": "Cabane de pêche",
+      "hunter_lodge": "Pavillon de chasse",
+      "woodcutter": "Bûcheron"
+    },
+    "drag_hint": "Glissez un bâtiment sur la zone de construction",
+    "select_hint": "Sélectionnez un bâtiment puis cliquez sur la grille",
+    "production": "Production",
+    "demolish": "Démolir",
+    "under_construction": "En construction",
+    "build_time": "Construction",
+    "constraint_water": "Près de l'eau",
+    "constraint_forest": "Près de la forêt",
+    "capacity_label": "Capacité de stockage"
+  },
+  "castle": {
+    "title": "Vue du Château",
+    "build_panel": "Fortifications",
+    "no_castle": "Aucun château sélectionné",
+    "recruit": "Recruter des unités",
+    "structures": {
+      "wall": "Mur",
+      "tower": "Tour",
+      "gatehouse": "Corps de garde",
+      "moat": "Douves",
+      "wolf_pit": "Fosse à loups",
+      "oil_pot": "Pot de poix",
+      "keep": "Donjon",
+      "chapel": "Chapelle"
+    },
+    "drag_hint": "Glissez une fortification sur le plan du château"
+  },
+  "diplomacy": {
+    "title": "Diplomatie",
+    "houses": "Maisons Nobles",
+    "alliances": "Alliances",
+    "wars": "Guerres en cours",
+    "honor": "Honneur",
+    "rank": "Rang",
+    "ranks": {
+      "villager": "Villageois",
+      "lord": "Seigneur",
+      "baron": "Baron",
+      "count": "Comte",
+      "duke": "Duc",
+      "prince": "Prince"
+    },
+    "no_house": "Vous n'appartenez à aucune maison noble"
+  },
+  "messaging": {
+    "title": "Messagerie",
+    "inbox": "Boîte de réception",
+    "sent": "Messages envoyés",
+    "compose": "Nouveau message",
+    "to": "Destinataire",
+    "subject": "Sujet",
+    "body": "Message",
+    "send": "Envoyer",
+    "no_messages": "Aucun message"
+  },
+  "inspector": {
+    "title": "Inspecteur Contextuel",
+    "selected_zone": "Zone sélectionnée",
+    "active_view": "Vue active",
+    "layer": "Couche",
+    "target": "Province / Unité cible",
+    "type": "Type",
+    "none": "Aucune"
+  },
+  "events": {
+    "title": "Journal d'événements",
+    "clear": "Effacer",
+    "no_events": "Aucun événement pour le moment",
+    "session_started": "Session de commandement initialisée"
+  },
+  "research": {
+    "title": "Recherche",
+    "points": "Points de recherche",
+    "cost": "Coût",
+    "prerequisites": "Prérequis",
+    "research_btn": "Rechercher",
+    "not_enough_points": "Points insuffisants",
+    "trees": {
+      "military": "Militaire",
+      "resources": "Ressources",
+      "diplomacy": "Diplomatie",
+      "science": "Sciences"
+    },
+    "states": {
+      "researched": "Maîtrisé",
+      "available": "Disponible",
+      "locked": "Verrouillé"
+    },
+    "nodes": {
+      "basic_training": "Entraînement de base",
+      "archery": "Archerie",
+      "iron_weapons": "Armes en fer",
+      "siege_workshop": "Atelier de siège",
+      "longbow": "Arc long",
+      "crossbow": "Arbalète",
+      "cavalry": "Cavalerie",
+      "heavy_armor": "Armure lourde",
+      "catapults": "Catapultes",
+      "knights": "Chevaliers",
+      "trebuchets": "Trébuchets",
+      "agriculture": "Agriculture",
+      "woodworking": "Travail du bois",
+      "stone_masonry": "Maçonnerie",
+      "irrigation": "Irrigation",
+      "granary_upgrade": "Amélioration du grenier",
+      "advanced_sawmill": "Scierie avancée",
+      "charcoal": "Production de charbon",
+      "advanced_quarry": "Carrière avancée",
+      "storage_expansion": "Extension du stockage",
+      "advanced_farming": "Agriculture avancée",
+      "commerce": "Commerce",
+      "market_network": "Réseau de marchés",
+      "honor_system": "Système d'honneur",
+      "noble_house": "Maison noble",
+      "rank_advancement": "Avancement en rang",
+      "alliance": "Alliance",
+      "declare_war": "Déclaration de guerre",
+      "honor_guard": "Garde d'honneur",
+      "embassy": "Ambassade",
+      "mercenaries": "Mercenaires",
+      "suzerainty": "Suzeraineté",
+      "cartography": "Cartographie",
+      "engineering": "Ingénierie",
+      "medicine": "Médecine",
+      "navigation": "Navigation",
+      "castle_design": "Architecture de château",
+      "alchemy": "Alchimie",
+      "exploration": "Exploration",
+      "siege_defense": "Défense de siège",
+      "plague_resistance": "Résistance à la peste"
+    },
+    "desc": {
+      "basic_training": "Forme les soldats au combat au corps à corps de base",
+      "archery": "Débloque les unités d'archers pour défense à distance",
+      "iron_weapons": "Améliore l'équipement d'attaque de toutes les unités",
+      "siege_workshop": "Permet la fabrication d'armes de siège rudimentaires",
+      "longbow": "Débloque les arbalétriers à longue portée redoutables",
+      "crossbow": "Unités d'arbalétriers avec puissance de tir accrue",
+      "cavalry": "Débloque la cavalerie légère pour des raids rapides",
+      "heavy_armor": "Améliore la résistance des unités d'infanterie",
+      "catapults": "Engins de siège capables de démolir les murs ennemis",
+      "knights": "Cavalerie lourde d'élite, unité la plus puissante",
+      "trebuchets": "Engins de siège à longue portée dévastateurs",
+      "agriculture": "Augmente le rendement de base des fermes",
+      "woodworking": "Améliore la production de bois des scieries",
+      "stone_masonry": "Augmente l'extraction de pierre des carrières",
+      "irrigation": "Réseau d'irrigation qui double la production agricole",
+      "granary_upgrade": "Augmente la capacité de stockage de nourriture",
+      "advanced_sawmill": "Double la production de bois des scieries",
+      "charcoal": "Convertit le bois en charbon pour la forge",
+      "advanced_quarry": "Extraction de pierre en profondeur, rendement x1.5",
+      "storage_expansion": "Étend la capacité de stockage de toutes les ressources",
+      "advanced_farming": "Techniques agricoles avancées, production x2",
+      "commerce": "Ouvre les échanges commerciaux entre villages",
+      "market_network": "Réseau de marchés générant des revenus en or passifs",
+      "honor_system": "Établit un code d'honneur, base de la progression sociale",
+      "noble_house": "Permet de fonder ou rejoindre une Maison noble",
+      "rank_advancement": "Accélère la montée en rang dans la hiérarchie féodale",
+      "alliance": "Permet de sceller des alliances avec d'autres Maisons",
+      "declare_war": "Donne le droit de déclarer la guerre formellement",
+      "honor_guard": "Unité d'élite protégeant le seigneur et ses vassaux",
+      "embassy": "Ambassade permettant des négociations diplomatiques avancées",
+      "mercenaries": "Recrute des mercenaires sans allégeance pour la guerre",
+      "suzerainty": "Établit une suzeraineté sur d'autres fiefs vassaux",
+      "cartography": "Améliore la vision de la carte et la reconnaissance",
+      "engineering": "Base de la construction avancée et des machines",
+      "medicine": "Réduit les pertes due aux maladies et blessures",
+      "navigation": "Permet l'exploration maritime et fluviale",
+      "castle_design": "Plans avancés pour châteaux plus résistants",
+      "alchemy": "Produit des potions et substances à usage militaire",
+      "exploration": "Révèle des territoires inconnus et ressources cachées",
+      "siege_defense": "Renforce les défenses contre les sièges ennemis",
+      "plague_resistance": "Immunise la population contre les épidémies"
+    }
+  },
+  "progression": {
+    "title": "Progression",
+    "nav": "Progression",
+    "level": "Niveau",
+    "level_badge": "Niveau {{level}}",
+    "max_level": "Niveau maximum atteint",
+    "xp": "XP",
+    "xp_progress": "{{current}} / {{needed}} XP",
+    "xp_to_next": "{{xp}} XP jusqu'au niveau {{next}}",
+    "research_reward": "+{{rp}} points de recherche au prochain niveau",
+    "stats": {
+      "battles_won": "Batailles remportées",
+      "battles_defended": "Défenses réussies",
+      "liberations": "Libérations"
+    },
+    "objectives": {
+      "title": "Objectifs",
+      "milestone_label": "Requis pour le niveau {{level}}",
+      "progress_label": "Récompense : {{xp}} XP",
+      "completed": "Accompli",
+      "in_progress": "En cours",
+      "locked": "Verrouillé",
+      "first_building": "Construire son premier bâtiment",
+      "pop_500": "Atteindre 500 habitants dans un village",
+      "expand_territory": "Capturer un territoire adjacent",
+      "win_first_battle": "Remporter sa première bataille",
+      "first_defense": "Repousser sa première attaque",
+      "first_liberation": "Libérer un village (maladie, malédiction ou loups)",
+      "pop_1000": "Atteindre 1 000 habitants dans un village",
+      "play_7_days": "Jouer pendant 7 jours consécutifs",
+      "first_castle": "Promouvoir un village en château",
+      "win_5_battles": "Remporter 5 batailles",
+      "liberate_5_villages": "Libérer 5 villages",
+      "control_5_villages": "Contrôler 5 territoires simultanément"
+    },
+    "progress_units": {
+      "days": "{{current}}/{{required}} jours",
+      "population": "{{current}}/{{required}} habitants",
+      "territories": "{{current}}/{{required}} territoires",
+      "battles": "{{current}}/{{required}} batailles",
+      "liberations": "{{current}}/{{required}} libérations",
+      "buildings": "{{current}}/{{required}} bâtiments",
+      "castles": "{{current}}/{{required}} châteaux"
+    }
+  }
+}

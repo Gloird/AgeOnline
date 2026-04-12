@@ -1,0 +1,11 @@
+node_modules/
+_build/
+deps/
+cover/
+*.env
+.DS_Store
+dist/
+frontend/dist/
+backend/_build/
+backend/deps/
+*.secret

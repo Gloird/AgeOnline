@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5da8cc"/>
+      <stop offset="100%" stop-color="#2d7498"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" fill="url(#g)"/>
+  <g stroke="#246283" stroke-opacity="0.42" stroke-width="2">
+    <path d="M0 16 C20 10, 42 10, 66 16 C90 22, 112 22, 128 16"/>
+    <path d="M0 42 C20 36, 42 36, 66 42 C90 48, 112 48, 128 42"/>
+    <path d="M0 68 C20 62, 42 62, 66 68 C90 74, 112 74, 128 68"/>
+    <path d="M0 94 C20 88, 42 88, 66 94 C90 100, 112 100, 128 94"/>
+    <path d="M0 120 C20 114, 42 114, 66 120 C90 126, 112 126, 128 120"/>
+  </g>
+  <g fill="#c7e9f8" fill-opacity="0.52">
+    <ellipse cx="12" cy="24" rx="6" ry="2"/><ellipse cx="36" cy="18" rx="7" ry="2"/><ellipse cx="70" cy="26" rx="8" ry="2"/>
+    <ellipse cx="106" cy="22" rx="7" ry="2"/><ellipse cx="22" cy="74" rx="8" ry="2"/><ellipse cx="58" cy="66" rx="9" ry="2"/>
+    <ellipse cx="96" cy="76" rx="8" ry="2"/><ellipse cx="118" cy="70" rx="6" ry="2"/>
+  </g>
+</svg>

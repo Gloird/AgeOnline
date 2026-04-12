@@ -1,0 +1,61 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ageonline
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ageonline_dev
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./backend
+    working_dir: /app
+    command: sh -c "mix ecto.migrate && mix run priv/repo/seeds.exs && mix run --no-halt"
+    volumes:
+      - ./backend/age_online_api:/app
+    environment:
+      DATABASE_URL: postgres://ageonline:password@db/ageonline_dev
+    ports:
+      - "4000:4000"
+    depends_on:
+      db:
+        condition: service_started
+      redis:
+        condition: service_started
+
+  frontend-player:
+    build: ./frontend-player
+    volumes:
+      - ./frontend-player:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    environment:
+      VITE_API_URL: http://localhost:4000
+    depends_on:
+      - backend
+
+  frontend-admin:
+    build: ./frontend-admin
+    volumes:
+      - ./frontend-admin:/app
+      - /app/node_modules
+    ports:
+      - "5174:5174"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    environment:
+      VITE_API_URL: http://localhost:4000
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

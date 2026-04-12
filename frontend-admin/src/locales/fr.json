@@ -1,0 +1,167 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "close": "Fermer",
+    "edit": "Modifier",
+    "create": "Créer",
+    "actions": "Actions",
+    "search": "Rechercher",
+    "no_data": "Aucune donnée",
+    "none": "Aucun",
+    "page": "Page",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "total": "Total",
+    "id": "ID",
+    "name": "Nom",
+    "type": "Type",
+    "status": "Statut",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "auth": {
+    "title": "Administration AgeOnline",
+    "subtitle": "Accès réservé aux administrateurs",
+    "username": "Identifiant admin",
+    "password": "Mot de passe",
+    "submit": "Connexion",
+    "error": "Échec de connexion ou accès non autorisé",
+    "forbidden": "Votre compte n'a pas les droits administrateur"
+  },
+  "sidebar": {
+    "dashboard": "Tableau de bord",
+    "map_editor": "Éditeur de carte",
+    "users": "Utilisateurs",
+    "config": "Configuration",
+    "castles": "Villages & Châteaux",
+    "workers": "Workers",
+    "logout": "Déconnexion"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "total_users": "Utilisateurs",
+    "total_villages": "Villages",
+    "total_castles": "Châteaux",
+    "total_units": "Unités",
+    "total_tiles": "Tuiles de carte"
+  },
+  "map_editor": {
+    "title": "Éditeur de carte",
+    "edit_tile": "Modifier la tuile",
+    "terrain": "Terrain",
+    "altitude": "Altitude",
+    "river": "Rivière",
+    "owner": "Propriétaire",
+    "terrains": {
+      "grass": "Prairie",
+      "forest": "Forêt",
+      "mountain": "Montagne",
+      "water": "Eau",
+      "desert": "Désert",
+      "snow": "Neige",
+      "swamp": "Marécage"
+    },
+    "tools": {
+      "select": "Sélectionner",
+      "paint": "Peindre terrain",
+      "add_village": "Ajouter village",
+      "remove": "Supprimer"
+    }
+  },
+  "users": {
+    "title": "Gestion des utilisateurs",
+    "username": "Nom d'utilisateur",
+    "level": "Niveau",
+    "influence": "Influence",
+    "faith": "Foi",
+    "role": "Rôle",
+    "roles": {
+      "player": "Joueur",
+      "admin": "Administrateur"
+    }
+  },
+  "castles": {
+    "title": "Gestion des domaines",
+    "name": "Nom",
+    "type": "Type",
+    "owner": "Propriétaire",
+    "position": "Position",
+    "population": "Population",
+    "resources": "Ressources",
+    "confirm_delete": "Êtes-vous sûr de vouloir supprimer ce domaine ?"
+  },
+  "config": {
+    "title": "Configuration du jeu",
+    "read_only_note": "Ces paramètres sont en lecture seule pour le moment.",
+    "parameter": "Paramètre",
+    "value": "Valeur",
+    "production": {
+      "title": "Production de ressources",
+      "base_rate": "Taux de base",
+      "tick_interval": "Intervalle de tick",
+      "popularity_bonus": "Bonus popularité"
+    },
+    "recruitment": {
+      "title": "Recrutement",
+      "base_time": "Temps de base",
+      "cost_multiplier": "Multiplicateur de coût"
+    },
+    "promotion": {
+      "title": "Promotion village → château",
+      "min_population": "Population minimale"
+    }
+  },
+  "workers": {
+    "title": "Gestion des Workers",
+    "tab_overview": "Vue d'ensemble",
+    "tab_jobs": "Jobs",
+    "tab_detail": "Détail",
+    "by_state": "Jobs par état",
+    "queues": "Files d'attente",
+    "queue_name": "File",
+    "job_count": "Nombre de jobs",
+    "view_jobs": "Voir les jobs",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "maintenance": "Maintenance",
+    "purge_completed": "Purger terminés",
+    "purge_cancelled": "Purger annulés",
+    "purge_discarded": "Purger rejetés",
+    "refresh": "Actualiser",
+    "all_states": "Tous les états",
+    "all_queues": "Toutes les files",
+    "filter_worker": "Filtrer par worker...",
+    "total_jobs": "jobs au total",
+    "worker": "Worker",
+    "state": "État",
+    "attempts": "Tentatives",
+    "inserted": "Créé le",
+    "attempted_at": "Dernière tentative",
+    "completed_at": "Terminé le",
+    "scheduled_at": "Planifié le",
+    "args": "Arguments",
+    "errors": "Erreurs / Logs",
+    "no_errors": "Aucune erreur",
+    "meta": "Métadonnées",
+    "cancel": "Annuler",
+    "retry": "Relancer",
+    "confirm_cancel": "Êtes-vous sûr de vouloir annuler ce job ?",
+    "confirm_purge": "Êtes-vous sûr de vouloir purger les jobs {{state}} ?",
+    "no_job_selected": "Aucun job sélectionné",
+    "back_to_list": "Retour à la liste",
+    "states": {
+      "available": "Disponible",
+      "scheduled": "Planifié",
+      "executing": "En cours",
+      "completed": "Terminé",
+      "retryable": "À réessayer",
+      "discarded": "Rejeté",
+      "cancelled": "Annulé"
+    }
+  }
+}
